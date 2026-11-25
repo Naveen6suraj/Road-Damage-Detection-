@@ -4,96 +4,27 @@
 {% block breadcrumb %}COMMAND CENTER{% endblock %}
 
 {% block content %}
-<!-- ========================================================================
-     1. EDITORIAL SPLIT HERO SECTION
-     ======================================================================== -->
-<section class="hero-editorial">
-    <div class="hero-editorial-left">
-        <div class="hero-pill">
-            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-            ROAD INTELLIGENCE PLATFORM
-        </div>
-        <h1 class="hero-title">
-            Understand the road.<br>
-            <span>Detect the risk.</span>
-        </h1>
-        <p class="hero-description">
-            Automated road surface defect detection and empirical visual hazard estimation from forward-facing dashcam video and pavement imagery. Powered by YOLO11 Nano and spatial-temporal tracking.
-        </p>
-        <div class="hero-cta-group">
-            <a href="/analysis" class="btn btn-primary btn-lg">
-                <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                <span>Start New Inspection</span>
-            </a>
-            <a href="/dashboard" class="btn btn-secondary btn-lg">
-                <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-                <span>Explore Analytics</span>
-            </a>
-        </div>
-    </div>
-
-    <!-- Right: High-Quality Road Computer Vision Visual with Overlays -->
-    <div class="hero-editorial-right">
-        <img src="{{ url_for('static', filename='images/bg.png') }}" alt="Roadway Dashcam View" class="hero-road-visual">
-        <div class="hero-cv-overlay"></div>
-
-        <!-- Computer Vision Detection HUD Bounding Box -->
-        <div class="hero-cv-box">
-            <div class="hero-cv-corner tl"></div>
-            <div class="hero-cv-corner tr"></div>
-            <div class="hero-cv-corner bl"></div>
-            <div class="hero-cv-corner br"></div>
-            <div class="hero-cv-badge">
-                <span class="dot-indicator" style="background: var(--sev-critical);"></span>
-                #401 D40 Pothole 92% | CRITICAL [93]
-            </div>
-        </div>
-
-        <div class="hero-telemetry-tag">
-            <span class="dot-indicator online"></span>
-            <span>HUD ENGINE ACTIVE &bull; 640x640px</span>
-        </div>
-    </div>
-</section>
-
-<!-- ========================================================================
-     2. TECHNICAL READINESS STRIP
-     ======================================================================== -->
-<section class="readiness-strip">
-    <div class="readiness-items">
-        <div class="readiness-item">
-            <span class="readiness-label">HARDWARE ENGINE:</span>
-            <span class="readiness-val">
-                <span class="dot-indicator {% if sys_status and sys_status.cuda_available %}online{% else %}online{% endif %}"></span>
-                {% if sys_status and sys_status.cuda_available %}{{ sys_status.device_name }} (CUDA 12.4){% else %}CPU Multi-threading{% endif %}
-            </span>
-        </div>
-        <div class="readiness-item">
-            <span class="readiness-label">VISION MODEL:</span>
-            <span class="readiness-val">Ultralytics YOLO11 Nano</span>
-        </div>
-        <div class="readiness-item">
-            <span class="readiness-label">PLATFORM:</span>
-            <span class="readiness-val">ROADGUARD AI v3.2</span>
-        </div>
-        <div class="readiness-item">
-            <span class="readiness-label">TAXONOMY:</span>
-            <span class="readiness-val font-mono">D00 &bull; D10 &bull; D20 &bull; D40</span>
-        </div>
-    </div>
-
+<!-- Page Header -->
+<div class="page-header">
     <div>
-        {% if sys_status and sys_status.inference_enabled %}
-            <span class="badge badge-lime">Inference System Operational</span>
-        {% else %}
-            <span class="badge badge-moderate" onclick="openSystemModal()" style="cursor: pointer;">Model Offline (Diagnostics)</span>
-        {% endif %}
+        <h1 class="page-header-title">Command Center</h1>
+        <p class="page-header-sub">Operational roadway surveillance, defect telemetry, and pavement condition metrics.</p>
     </div>
-</section>
+    <div class="page-header-actions" style="display: flex; gap: 0.5rem;">
+        <a href="/analysis" class="btn btn-primary btn-sm">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>New Inspection</span>
+        </a>
+        <a href="/dashboard" class="btn btn-secondary btn-sm">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Analytics</span>
+        </a>
+    </div>
+</div>
 
 <!-- Model Notice Card if Custom Weights are Missing -->
 {% if sys_status and not sys_status.inference_enabled %}
-<div class="model-warning-card">
+<div class="model-warning-card" style="margin-bottom: 1.5rem;">
     <div class="model-warning-icon">
         <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
     </div>
@@ -102,8 +33,8 @@
             CUSTOM ROAD-DAMAGE MODEL NOT INSTALLED
         </h4>
         <p style="color: var(--text-secondary); font-size: 0.88rem; line-height: 1.5;">
-            Road-damage inference is disabled. Generic COCO pretrained weights are strictly rejected to prevent misclassifying standard vehicles or pedestrians as roadway defects.
-            Place fine-tuned weights in <code>models/best.pt</code> or train using <code>python train.py</code>.
+            Road-damage inference is disabled. Fine-tuned RDD2022 weights are required to identify potholes and cracks.
+            Place weights in <code>models/best.pt</code> to enable real-time detection.
         </p>
     </div>
     <button class="btn btn-outline btn-sm" onclick="openSystemModal()" style="align-self: center;">
@@ -112,10 +43,41 @@
 </div>
 {% endif %}
 
+<!-- Quick Inspection Launch Strip -->
+<div class="quick-launch-grid" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+    <a href="/analysis#image" class="kpi-card" style="text-decoration: none; color: inherit; padding: 1.15rem 1.25rem; flex-direction: row; align-items: center; gap: 1rem;">
+        <div style="width: 44px; height: 44px; border-radius: var(--radius-sm); background: var(--surface-secondary); display: flex; align-items: center; justify-content: center; color: var(--accent-orange); flex-shrink: 0;">
+            <svg class="icon icon-md" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <div>
+            <div style="font-weight: 700; font-size: 0.95rem; color: var(--text-primary);">Image Analysis</div>
+            <div style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.15rem;">Inspect pavement photos for surface cracks & potholes</div>
+        </div>
+    </a>
+    <a href="/analysis#video" class="kpi-card" style="text-decoration: none; color: inherit; padding: 1.15rem 1.25rem; flex-direction: row; align-items: center; gap: 1rem;">
+        <div style="width: 44px; height: 44px; border-radius: var(--radius-sm); background: var(--surface-secondary); display: flex; align-items: center; justify-content: center; color: var(--accent-orange); flex-shrink: 0;">
+            <svg class="icon icon-md" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+        </div>
+        <div>
+            <div style="font-weight: 700; font-size: 0.95rem; color: var(--text-primary);">Dashcam Video</div>
+            <div style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.15rem;">Multi-frame tracking & deduplicated defect counts</div>
+        </div>
+    </a>
+    <a href="/analysis#camera" class="kpi-card" style="text-decoration: none; color: inherit; padding: 1.15rem 1.25rem; flex-direction: row; align-items: center; gap: 1rem;">
+        <div style="width: 44px; height: 44px; border-radius: var(--radius-sm); background: var(--surface-secondary); display: flex; align-items: center; justify-content: center; color: var(--accent-orange); flex-shrink: 0;">
+            <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </div>
+        <div>
+            <div style="font-weight: 700; font-size: 0.95rem; color: var(--text-primary);">Live Camera Feed</div>
+            <div style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.15rem;">Real-time dashcam WebRTC inference stream</div>
+        </div>
+    </a>
+</div>
+
 <!-- ========================================================================
-     3. ASYMMETRIC EDITORIAL KPI GRID
+     KEY DEFECT TELEMETRY & HAZARD TIERS
      ======================================================================== -->
-<section class="kpi-grid">
+<section class="kpi-grid" style="margin-bottom: 1.5rem;">
     <!-- Hero KPI: Total Tracked Road Defects -->
     <div class="kpi-card kpi-hero">
         <div class="kpi-header">
@@ -125,7 +87,7 @@
         <div class="kpi-value" id="statTotalDefects">{{ stats.total_defects or 0 }}</div>
         <div class="kpi-footer">
             <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            <span>Avg Detection Confidence: <strong>{{ "%.1f"|format((stats.overall_avg_confidence or 0.0) * 100) }}%</strong></span>
+            <span>Avg Confidence: <strong>{{ "%.1f"|format((stats.overall_avg_confidence or 0.0) * 100) }}%</strong></span>
         </div>
     </div>
 
@@ -179,9 +141,9 @@
 </section>
 
 <!-- ========================================================================
-     4. ANALYTICS PREVIEW
+     ANALYTICS PREVIEW
      ======================================================================== -->
-<section class="analytics-grid">
+<section class="analytics-grid" style="margin-bottom: 1.5rem;">
     <!-- Panel 1: Road Damage Composition Breakdown -->
     <div class="chart-card">
         <div class="chart-header">
@@ -295,7 +257,7 @@
 </section>
 
 <!-- ========================================================================
-     5. RECENT INSPECTIONS REGISTRY
+     RECENT INSPECTIONS REGISTRY
      ======================================================================== -->
 <section class="card">
     <div class="card-header">
@@ -305,7 +267,7 @@
         </div>
         <div style="display: flex; gap: 0.5rem;">
             <a href="/history" class="btn btn-secondary btn-sm">Full History</a>
-            <a href="/analysis" class="btn btn-primary btn-sm">+ New Inspection</a>
+            <a href="/analysis" class="btn btn-primary btn-sm">New Inspection</a>
         </div>
     </div>
 
@@ -382,7 +344,7 @@
             </div>
             <div class="empty-state-title">No roadway analyses found</div>
             <div class="empty-state-desc">Upload a road dashcam video or inspection image to generate your first road condition report.</div>
-            <a href="/analysis" class="btn btn-primary btn-sm" style="margin-top: 0.5rem;">+ Perform First Inspection</a>
+            <a href="/analysis" class="btn btn-primary btn-sm" style="margin-top: 0.5rem;">Perform First Inspection</a>
         </div>
         {% endif %}
     </div>

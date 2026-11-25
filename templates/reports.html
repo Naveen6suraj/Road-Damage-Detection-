@@ -13,54 +13,54 @@
     <div class="page-header-actions">
         <a href="/analysis" class="btn btn-primary btn-sm">
             <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            <span>+ New Inspection</span>
+            <span>New Inspection</span>
         </a>
     </div>
 </div>
 
 <!-- Report Overview Telemetry -->
-<section class="kpi-grid" style="grid-template-columns: repeat(4, 1fr);">
+<section class="kpi-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 1.5rem;">
     <div class="kpi-card kpi-hero">
         <div class="kpi-header">
-            <span class="kpi-label">AVAILABLE REPORTS</span>
+            <span class="kpi-label">TOTAL REPORTS</span>
             <span class="badge">{{ analyses|length }} Total</span>
         </div>
         <div class="kpi-value">{{ analyses|length }}</div>
         <div class="kpi-footer">
-            <span>Ready for PDF & CSV compilation</span>
+            <span>Compiled sessions on record</span>
+        </div>
+    </div>
+
+    <div class="kpi-card kpi-critical">
+        <div class="kpi-header">
+            <span class="kpi-label">CRITICAL & HIGH RISK</span>
+            <span class="badge badge-critical">PRIORITY</span>
+        </div>
+        <div class="kpi-value font-mono">{{ analyses|selectattr("max_severity_level", "in", ["CRITICAL", "HIGH"])|list|length }}</div>
+        <div class="kpi-footer text-critical">
+            <span>Immediate repair recommended</span>
         </div>
     </div>
 
     <div class="kpi-card">
         <div class="kpi-header">
-            <span class="kpi-label">REPORT FORMAT</span>
-            <span class="badge badge-dark">PDF</span>
+            <span class="kpi-label">VIDEO SESSIONS</span>
+            <span class="badge badge-orange">VIDEO</span>
         </div>
-        <div class="kpi-value" style="font-size: 1.85rem;">PDF Flowables</div>
+        <div class="kpi-value font-mono">{{ analyses|selectattr("media_type", "equalto", "video")|list|length }}</div>
         <div class="kpi-footer">
-            <span>ReportLab industrial templates</span>
+            <span>Dashcam corridor surveys</span>
         </div>
     </div>
 
     <div class="kpi-card">
         <div class="kpi-header">
-            <span class="kpi-label">DATA FORMAT</span>
-            <span class="badge badge-orange">CSV</span>
+            <span class="kpi-label">IMAGE SESSIONS</span>
+            <span class="badge badge-dark">IMAGE</span>
         </div>
-        <div class="kpi-value" style="font-size: 1.85rem;">RFC 4180 CSV</div>
+        <div class="kpi-value font-mono">{{ analyses|selectattr("media_type", "equalto", "image")|list|length }}</div>
         <div class="kpi-footer">
-            <span>GIS & civil engineering importable</span>
-        </div>
-    </div>
-
-    <div class="kpi-card">
-        <div class="kpi-header">
-            <span class="kpi-label">STANDARDIZATION</span>
-            <span class="badge badge-lime">RDD2022</span>
-        </div>
-        <div class="kpi-value" style="font-size: 1.85rem;">Seki Lab Standard</div>
-        <div class="kpi-footer">
-            <span>D00 &bull; D10 &bull; D20 &bull; D40 Taxonomy</span>
+            <span>High-res road photos</span>
         </div>
     </div>
 </section>

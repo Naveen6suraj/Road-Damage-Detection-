@@ -5,7 +5,7 @@ Module: routes/dashboard_routes.py
 
 import os
 import json
-from flask import Blueprint, render_template, jsonify, request
+from flask import Blueprint, render_template, jsonify, request, redirect
 import database
 import config
 from core.detector import RoadDamageDetector
@@ -60,6 +60,18 @@ def analysis_view():
         sys_status=sys_status,
         app_name=config.APP_NAME
     )
+
+
+@dashboard_bp.route("/video")
+def video_redirect():
+    """Convenience redirect to dashcam video inspection workspace."""
+    return redirect("/analysis#video")
+
+
+@dashboard_bp.route("/live")
+def live_redirect():
+    """Convenience redirect to live camera inspection workspace."""
+    return redirect("/analysis#camera")
 
 
 @dashboard_bp.route("/results/<analysis_id>")
